@@ -36,7 +36,8 @@ resultado en `bitacora.md`, de forma append-only (solo agregar al final).
    soportado, herramienta sin visión, error, etc.).
 5. No asumas nombres, formatos ni contenido de las imágenes por lo que diga la
    documentación: descúbrelos en la sesión listando y abriendo la carpeta `Revisar`.
-6. No leas `docs/bitacora-sesion.md` durante un experimento.
+6. No leas `docs/bitacora-sesion.md`, `data/experimentos.json` ni el sitio web
+   (resultados publicados) durante un experimento.
 
 ## Protocolo de experimento (al recibir "iniciar")
 
@@ -120,7 +121,31 @@ Del pedido original son recurrentes y por eso están fijadas en este `AGENTS.md`
 - `scripts/append_bitacora.sh`: helper que solo añade al final de `bitacora.md`.
 - `docs/bitacora-sesion.md`: bitácora global de tareas de configuración/código. No se
   usa para resultados de experimentos y no debe leerse en experimentos.
+- `index.html`, `assets/css/`, `assets/js/`, `data/experimentos.json`, `.nojekyll`:
+  sitio web estático de resultados publicado con GitHub Pages.
+- `assets/css/theme.css`: tokens de color del sitio; usan la paleta de
+  `assets/css/palette-vintage.scss` (coolors.co «me gusta vintage»).
+- `scripts/generar_datos.py`: regenera `data/experimentos.json` a partir de
+  `bitacora.md`, incluyendo correcciones append-only. Para actualizar el sitio tras
+  nuevos experimentos: `python3 scripts/generar_datos.py`, revisar el JSON, hacer
+  commit y push a `main` (GitHub Pages se reconstruye automáticamente).
+- `docs/publicar-en-github-pages.md`: pasos para volver público el repositorio y
+  activar GitHub Pages.
 
 > Prevalencia en este proyecto: la bitácora de experimentos es `bitacora.md`
 > (append-only). `docs/bitacora-sesion.md` queda reservada para sesiones de
 > configuración o mantenimiento.
+
+## Sitio web de resultados
+
+- El sitio es informativo y estático (HTML, CSS y JS sin frameworks). Muestra los
+  experimentos de `bitacora.md` en una vista gráfica e interactiva.
+- Contexto que debe permanecer visible: se usa **Zed + OpenCode** y algunos modelos
+  provienen de **Command Code vía API a OpenCode**; el foco es el comportamiento de
+  cada modelo.
+- No se debe editar manualmente `data/experimentos.json` si se puede regenerar con
+  `scripts/generar_datos.py`; el JSON es la fuente del sitio y la bitácora la fuente
+  original.
+- Si se agregan nuevos experimentos, mantener el formato de `bitacora.md` y volver a
+  ejecutar el generador antes de publicar.
+- El sitio nunca se modifica durante un experimento en curso.

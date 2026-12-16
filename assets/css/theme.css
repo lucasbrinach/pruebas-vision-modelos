@@ -1,0 +1,80 @@
+/* ============================================================
+   Tokens de color — Pruebas de visión en modelos
+   Paleta basada en coolors.co «me gusta vintage»:
+   https://coolors.co/f4f1de-e07a5f-3d405b-81b29a-f2cc8f
+   Copia original de la paleta: assets/css/palette-vintage.scss
+   Todos los componentes del sitio heredan los tokens de este archivo.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Paleta original */
+  --eggshell: #f4f1de;
+  --burnt-peach: #e07a5f;
+  --twilight-indigo: #3d405b;
+  --muted-teal: #81b29a;
+  --apricot-cream: #f2cc8f;
+
+  /* Fondos (derivados de twilight indigo para mantener contraste) */
+  --bg: #24263a;
+  --bg-soft: #2b2e44;
+  --surface: #33364e;
+  --surface-2: #3d405b;
+  --surface-3: #484c6b;
+
+  /* Bordes (eggshell translúcido) */
+  --border: rgba(244, 241, 222, 0.15);
+  --border-strong: rgba(244, 241, 222, 0.3);
+
+  /* Texto */
+  --text: #f4f1de;
+  --text-soft: #e2deca;
+  --muted: #b8b5c3;
+  --dim: #8f8fa6;
+
+  /* Acentos */
+  --accent: #f2cc8f;
+  --accent-strong: #e07a5f;
+  --secondary: #81b29a;
+  --tertiary: #e07a5f;
+
+  /* Estados */
+  --success: #81b29a;
+  --success-soft: rgba(129, 178, 154, 0.16);
+  --success-border: rgba(129, 178, 154, 0.42);
+  --warning: #f2cc8f;
+  --warning-soft: rgba(242, 204, 143, 0.15);
+  --warning-border: rgba(242, 204, 143, 0.4);
+  --danger: #e07a5f;
+  --danger-soft: rgba(224, 122, 95, 0.16);
+  --danger-border: rgba(224, 122, 95, 0.42);
+
+  /* Gradientes */
+  --gradient-brand: linear-gradient(120deg, #81b29a 0%, #f2cc8f 48%, #e07a5f 100%);
+  --gradient-success: linear-gradient(90deg, #6d9d86, #81b29a);
+  --gradient-danger: linear-gradient(90deg, #bd624a, #e07a5f);
+
+  /* Sombras */
+  --shadow-card: 0 18px 50px rgba(10, 11, 21, 0.38);
+  --shadow-glow: 0 0 40px rgba(242, 204, 143, 0.09);
+  --shadow-panel: 0 24px 80px rgba(8, 9, 18, 0.6);
+
+  /* Radios */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Tipografía */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Layout */
+  --container: 1180px;
+  --header-h: 68px;
+
+  /* Transiciones */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

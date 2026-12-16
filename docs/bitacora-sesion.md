@@ -38,3 +38,48 @@
 - **Decisiones de diseño:** Excluir archivos `.DS_Store` y conservar las imágenes
   de `Revisar` dentro del repositorio para que las pruebas sean reproducibles.
 - **Iteraciones:** 1.
+
+## 2026-12-16 — Sitio web interactivo y publicación en GitHub Pages
+
+- **Fecha:** 2026-12-16 14:22:43 CST (UTC-06:00), America/Mexico_City
+- **Objetivo:** Crear una vista HTML/CSS/JS que muestre de forma gráfica e
+  interactiva los experimentos de `bitacora.md`, aplicar la paleta de coolors.co,
+  documentar cómo publicar el sitio y dejar lista la actualización para futuras
+  pruebas.
+- **Proceso:**
+  1. Se leyó `bitacora.md` con los 6 experimentos registrados y se creó
+     `scripts/generar_datos.py` para transformarlos en `data/experimentos.json`
+     (incluyendo la normalización de la entrada mal formada de DeepSeek a partir de
+     su nota de corrección append-only).
+  2. Se creó `index.html` en la raíz, con estilos en `assets/css/styles.css`,
+     tokens de color en `assets/css/theme.css` y lógica en `assets/js/app.js`.
+  3. Se implementaron tarjetas de resumen, dona de distribución, barras por modelo,
+     matriz modelo × imagen, cronología, filtros por resultado, búsqueda, tarjetas
+     expandibles con análisis por imagen y lightbox comparativo por imagen.
+  4. Se verificó con Chrome headless: render de 6 modelos, 4 imágenes, filtros,
+     búsqueda, apertura de detalles, modal, cierre con Escape y ausencia de errores
+     de ejecución.
+  5. Se analizó la paleta encontrada en `docs/palette-2.scss` (coolors.co «me gusta
+     vintage»: eggshell, burnt peach, twilight indigo, muted teal, apricot cream),
+     se reubicó en `assets/css/palette-vintage.scss` y se aplicó a los tokens y
+     componentes del sitio.
+  6. Se documentó el proceso de publicación en
+     `docs/publicar-en-github-pages.md` y se actualizó `AGENTS.md` con la memoria
+     del mantenimiento del sitio.
+- **Errores y correcciones:** Al inicio no se encontraba el archivo de colores en
+  `docs`; se construyó el tema con una paleta provisional. Durante la sesión apareció
+  `docs/palette-2.scss`; se reubicó en `assets/css/palette-vintage.scss` y se
+  reemplazaron los tokens y colores hardcodeados por la paleta solicitada. Las
+  pruebas interactivas pasaron sin errores.
+- **Decisiones de diseño:**
+  - Publicar desde la raíz de `main` con GitHub Pages y `.nojekyll`; el sitio usa
+    rutas relativas para funcionar en el subdirectorio del proyecto.
+  - Generar un JSON estático desde la bitácora para mantener el sitio reproducible
+    y fácil de actualizar tras nuevos experimentos.
+  - No usar frameworks ni dependencias externas; gráficos en SVG/CSS/JS puro.
+  - Centralizar la paleta en `assets/css/theme.css`, con el archivo original de
+    coolors.co conservado como referencia en `assets/css/palette-vintage.scss`.
+  - Mantener visible el contexto: Zed + OpenCode y modelos desde Command Code vía
+    API a OpenCode.
+- **Iteraciones:** 2 (tema inicial y ajuste completo a la paleta vintage de
+  coolors.co).

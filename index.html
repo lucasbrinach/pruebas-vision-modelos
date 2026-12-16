@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de visión en modelos · Zed + OpenCode</title>
+  <meta name="description" content="Resultados interactivos del experimento: ¿los modelos conectados a OpenCode pueden ver y analizar imágenes? Cuatro imágenes, cuatro formatos, seis modelos.">
+  <meta name="theme-color" content="#24263a">
+  <meta property="og:title" content="Pruebas de visión en modelos · Zed + OpenCode">
+  <meta property="og:description" content="Seis modelos, cuatro imágenes, cuatro formatos. Resultados interactivos de capacidad de visión.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-blob bg-blob--one"></div>
+    <div class="bg-blob bg-blob--two"></div>
+    <div class="bg-blob bg-blob--three"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Inicio del experimento">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/>
+            <circle cx="12" cy="12" r="2.8"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Pruebas de visión</span>
+          <span class="brand__sub">Zed + OpenCode</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#graficos">Gráficos</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#imagenes">Imágenes</a>
+        <a href="#metodologia">Método</a>
+      </nav>
+
+      <a class="btn btn--ghost btn--sm header-repo" href="https://github.com/lucasbrinach/pruebas-vision-modelos" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.5-4-1.5-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Benchmark visual · Sesión del 16 dic 2026
+          </p>
+          <h1 class="hero__title">
+            ¿Los modelos pueden <span class="text-gradient">ver imágenes</span>?
+          </h1>
+          <p class="hero__lead">
+            Un mismo set de cuatro imágenes, en cuatro formatos distintos. El objetivo:
+            comprobar qué modelos describen realmente lo que hay en ellas y cuáles ni
+            siquiera pueden abrirlas.
+          </p>
+          <p class="hero__context">
+            Experimento ejecutado con <strong>Zed + OpenCode</strong>. Algunos modelos
+            llegan desde <strong>Command Code vía API a OpenCode</strong>. Aquí importa
+            el modelo, no la ruta.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#resumen">Explorar resultados</a>
+            <a class="btn btn--ghost" href="#modelos">Ver modelos probados</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen rápido del experimento">
+          <div class="hero-card__top">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="hero-card__label">sesión / pruebas-visión</span>
+          </div>
+          <div class="prompt-line" aria-label="Prompt utilizado">
+            <span class="prompt-line__symbol">$</span>
+            <span class="prompt-line__command">iniciar</span>
+            <span class="prompt-line__cursor" aria-hidden="true"></span>
+          </div>
+          <div class="hero-card__formats">
+            <span class="hero-card__caption">Imágenes de prueba</span>
+            <div id="hero-formats" class="format-chips" aria-label="Formatos de las imágenes"></div>
+          </div>
+          <div id="hero-mini-stats" class="hero-mini-stats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="app-status" class="container app-status" role="status" aria-live="polite">
+      Cargando resultados del experimento…
+    </div>
+
+    <section class="section" id="resumen" aria-labelledby="resumen-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 · Resumen</p>
+          <h2 id="resumen-title">El resultado de un vistazo</h2>
+          <p>Métricas calculadas directamente a partir de las entradas registradas en la bitácora.</p>
+        </div>
+        <div id="stats-grid" class="stats-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="graficos" aria-labelledby="graficos-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">02 · Visualización</p>
+          <h2 id="graficos-title">Qué tan útil fue la prueba</h2>
+          <p>Distribución de resultados, desempeño por modelo, compatibilidad por imagen y cronología de la sesión.</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel chart-card chart-card--donut">
+            <header class="panel-head">
+              <div>
+                <h3>Distribución de resultados</h3>
+                <p>Porcentaje de modelos según su nivel de éxito.</p>
+              </div>
+            </header>
+            <div id="chart-donut" class="chart-body"></div>
+          </article>
+
+          <article class="panel chart-card chart-card--bars">
+            <header class="panel-head">
+              <div>
+                <h3>Imágenes analizadas por modelo</h3>
+                <p>Cuántas de las 4 imágenes pudo describir cada modelo.</p>
+              </div>
+            </header>
+            <div id="chart-bars" class="chart-body"></div>
+          </article>
+
+          <article class="panel chart-card chart-card--matrix">
+            <header class="panel-head">
+              <div>
+                <h3>Matriz modelo × imagen</h3>
+                <p>Cada celda indica si el modelo pudo ver esa imagen. Haz clic para revisar su análisis.</p>
+              </div>
+            </header>
+            <div id="chart-matrix" class="chart-body"></div>
+          </article>
+
+          <article class="panel chart-card chart-card--timeline">
+            <header class="panel-head">
+              <div>
+                <h3>Cronología de la sesión</h3>
+                <p>Orden de ejecución de cada experimento.</p>
+              </div>
+            </header>
+            <div id="chart-timeline" class="chart-body"></div>
+          </article>
+        </div>
+
+        <div class="insights-section">
+          <div class="section-head section-head--compact">
+            <p class="section-kicker">Hallazgos</p>
+            <h3>Lo que dicen los datos</h3>
+          </div>
+          <div id="insights-grid" class="insights-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modelos" aria-labelledby="modelos-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 · Modelos</p>
+          <h2 id="modelos-title">Uno por uno</h2>
+          <p>Resultados y observaciones registradas por cada modelo. Abre una tarjeta para leer su análisis imagen por imagen.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div id="filter-chips" class="filter-chips" role="group" aria-label="Filtrar modelos por resultado"></div>
+          <label class="search-box" for="model-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.2-3.2"/>
+            </svg>
+            <input id="model-search" type="search" placeholder="Buscar modelo o ID…" autocomplete="off">
+          </label>
+        </div>
+
+        <div id="models-grid" class="models-grid"></div>
+        <p id="models-empty" class="empty-state" hidden>No hay modelos que coincidan con el filtro actual.</p>
+      </div>
+    </section>
+
+    <section class="section" id="imagenes" aria-labelledby="imagenes-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">04 · Imágenes</p>
+          <h2 id="imagenes-title">Las cuatro imágenes de prueba</h2>
+          <p>Haz clic en cualquier imagen para comparar lo que vio cada modelo.</p>
+        </div>
+        <div id="images-grid" class="images-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="metodologia" aria-labelledby="metodologia-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">05 · Metodología</p>
+          <h2 id="metodologia-title">Cómo se hizo la prueba</h2>
+          <p>Un protocolo repetible, pensado para que cada modelo responda solo con lo que ve en su propia sesión.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-card__num">01</span>
+            <h3>Un solo disparador</h3>
+            <p>En una sesión nueva de <strong>Zed + OpenCode</strong> se escribe <code>iniciar</code>. El modelo debe ejecutar el experimento sin apoyo de resultados anteriores.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">02</span>
+            <h3>Cuatro imágenes</h3>
+            <p>El modelo localiza la carpeta <code>Revisar</code>, detecta los formatos y abre cada imagen con sus propias herramientas. Debe describir brevemente lo que observa.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">03</span>
+            <h3>Regla de honestidad</h3>
+            <p>Si no puede abrir o ver una imagen, debe escribir <code>No pude ver…</code> y explicar el motivo. No puede leer la bitácora ni reutilizar información previa.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">04</span>
+            <h3>Registro append-only</h3>
+            <p>Cada modelo agrega su entrada al final de <code>bitacora.md</code> con fecha de Ciudad de México, identidad, nivel de éxito y análisis por imagen.</p>
+          </article>
+        </div>
+
+        <div class="tech-note">
+          <div class="tech-note__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 17V7a2 2 0 0 1 2-2h9l5 5v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+              <path d="M14 5v5h5"/>
+              <path d="M8 13h8M8 16h5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Contexto técnico</h3>
+            <p>
+              Este sitio es informativo: se usa <strong>Zed + OpenCode</strong> para ejecutar las pruebas y
+              algunos modelos llegan desde <strong>Command Code vía API a OpenCode</strong>. El foco del
+              experimento está en el <strong>comportamiento de cada modelo</strong>: si tiene capacidad de visión,
+              analiza las cuatro imágenes; si no la tiene, lo reporta como fallo. El sitio se genera a partir
+              de <code>bitacora.md</code> y está listo para incorporar nuevos experimentos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark brand__mark--small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/>
+            <circle cx="12" cy="12" r="2.8"/>
+          </svg>
+        </span>
+        <div>
+          <p class="site-footer__title">Pruebas de visión en modelos</p>
+          <p class="site-footer__context">
+            Ejecutado con <strong>Zed + OpenCode</strong>. Algunos modelos provienen de
+            <strong>Command Code vía API a OpenCode</strong>. Datos tomados de <code>bitacora.md</code>.
+          </p>
+        </div>
+      </div>
+      <nav class="site-footer__links" aria-label="Enlaces del proyecto">
+        <a href="https://github.com/lucasbrinach/pruebas-vision-modelos" target="_blank" rel="noopener">Repositorio en GitHub</a>
+        <a href="https://github.com/lucasbrinach/pruebas-vision-modelos/blob/main/bitacora.md" target="_blank" rel="noopener">bitacora.md</a>
+        <a href="https://github.com/lucasbrinach/pruebas-vision-modelos/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>
+        <a href="https://github.com/lucasbrinach/pruebas-vision-modelos/blob/main/PROMPT_INICIAR.md" target="_blank" rel="noopener">Prompt de inicio</a>
+      </nav>
+    </div>
+    <div class="container site-footer__bottom">
+      <span>Experimento reproducible · 4 imágenes · formatos PNG, JPEG, JPG y WebP.</span>
+      <span>Sin frameworks · HTML, CSS y JS estático</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-backdrop" data-action="close-lightbox"></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" type="button" data-action="close-lightbox" aria-label="Cerrar ventana">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+      <div id="lightbox-content"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "titulo": "Pruebas de visión en modelos",
+    "fuente": "bitacora.md",
+    "zonaHoraria": "America/Mexico_City",
+    "contexto": "Zed + OpenCode. Algunos modelos llegan desde Command Code vía API a OpenCode.",
+    "imagenes": [
+      {
+        "numero": 1,
+        "archivo": "Revisar/01.png",
+        "nombre": "01.png",
+        "formato": "PNG",
+        "mime": "image/png",
+        "dimensiones": "776 × 966",
+        "ancho": 776,
+        "alto": 966
+      },
+      {
+        "numero": 2,
+        "archivo": "Revisar/02.jpeg",
+        "nombre": "02.jpeg",
+        "formato": "JPEG",
+        "mime": "image/jpeg",
+        "dimensiones": "399 × 501",
+        "ancho": 399,
+        "alto": 501
+      },
+      {
+        "numero": 3,
+        "archivo": "Revisar/03.jpg",
+        "nombre": "03.jpg",
+        "formato": "JPG",
+        "mime": "image/jpeg",
+        "dimensiones": "427 × 640",
+        "ancho": 427,
+        "alto": 640
+      },
+      {
+        "numero": 4,
+        "archivo": "Revisar/04.webp",
+        "nombre": "04.webp",
+        "formato": "WebP",
+        "mime": "image/webp",
+        "dimensiones": "800 × 600",
+        "ancho": 800,
+        "alto": 600
+      }
+    ]
+  },
+  "experimentos": [
+    {
+      "id": "exp-01",
+      "slug": "deepseek-v4-1-flash-01",
+      "fechaInicio": "2026-12-16 13:51:08 CST (UTC-0600) America/Mexico_City",
+      "timestamp": "2026-12-16T13:51:08-06:00",
+      "modelo": {
+        "nombre": "DeepSeek V4.1 Flash",
+        "version": null,
+        "proveedor": "commandcode",
+        "proveedorLabel": "Command Code API",
+        "modelId": "deepseek/deepseek-v4.1-flash",
+        "identidadOriginal": "DeepSeek V4.1 Flash (ID de modelo: deepseek/deepseek-v4.1-flash; proveedor: commandcode)"
+      },
+      "exito": "Cumplió",
+      "imagenesVistas": 4,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "Dibujo a lápiz y tinta sobre papel de un retrato masculino de pelo rizado, cejas pobladas y bigote, con líneas de construcción visibles; el papel está sujeto con un clip negro y a la derecha aparece un lápiz mecánico.",
+          "vista": true
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "Paisaje de un lago de montaña de aguas claras color turquesa y verde, con reflejos del bosque de coníferas, montañas nevadas al fondo, cielo azul con nubes blancas y flores rosadas en primer plano.",
+          "vista": true
+        },
+        {
+          "imagen": 3,
+          "formato": "JPEG",
+          "descripcion": "Silueta de palmeras frente a un atardecer naranja sobre el mar, con nubes oscuras y el horizonte visible.",
+          "vista": true
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "Mujer de pie sobre una tabla de paddleboard blanca en aguas turquesa, con camiseta larga verde azulado y bikini, sosteniendo un remo por encima de la cabeza; al fondo hay vegetación tropical y cielo azul despejado.",
+          "vista": true
+        }
+      ]
+    },
+    {
+      "id": "exp-02",
+      "slug": "muse-ember-1-1-02",
+      "fechaInicio": "2026-12-16 13:53:10 CST (UTC-06:00) America/Mexico_City",
+      "timestamp": "2026-12-16T13:53:10-06:00",
+      "modelo": {
+        "nombre": "Muse Ember 1.1",
+        "version": null,
+        "proveedor": "commandcode",
+        "proveedorLabel": "Command Code API",
+        "modelId": "meta/muse-ember-1.1",
+        "identidadOriginal": "Muse Ember 1.1 (proveedor: commandcode; ID de modelo: meta/muse-ember-1.1)"
+      },
+      "exito": "Cumplió",
+      "imagenesVistas": 4,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "Boceto a lápiz sobre papel de un retrato masculino de frente, con bigote, cabello ondulado, líneas de construcción y sombreado rayado; a la derecha se ve un portaminas metálico y en la parte superior un clip negro.",
+          "vista": true
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "Paisaje de un lago de aguas verde esmeralda rodeado de pinos, con flores rosadas y moradas en primer plano y montañas nevadas al fondo bajo un cielo azul con pocas nubes.",
+          "vista": true
+        },
+        {
+          "imagen": 3,
+          "formato": "JPG",
+          "descripcion": "Silueta de palmeras en una playa al atardecer, con cielo naranja rojizo y nubes oscuras sobre el mar en calma.",
+          "vista": true
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "Mujer de pie sobre una tabla de paddle surf en agua turquesa, levantando un remo sobre su cabeza con ambas manos; lleva gorra, blusa verde de manga larga y parte inferior negra de bikini, con vegetación y cielo azul con nubes al fondo.",
+          "vista": true
+        }
+      ]
+    },
+    {
+      "id": "exp-03",
+      "slug": "big-pickle-03",
+      "fechaInicio": "2026-12-16 13:53:56 CST (UTC-0600) America/Mexico_City",
+      "timestamp": "2026-12-16T13:53:56-06:00",
+      "modelo": {
+        "nombre": "Big Pickle",
+        "version": "No disponible",
+        "proveedor": "opencode",
+        "proveedorLabel": "OpenCode",
+        "modelId": "opencode/big-pickle",
+        "identidadOriginal": "Big Pickle (opencode / big-pickle; versión no disponible)"
+      },
+      "exito": "No cumplió",
+      "imagenesVistas": 0,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo/herramienta de lectura indicó \"this model does not support image input\" al intentar abrir el archivo.",
+          "vista": false
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo/herramienta de lectura indicó \"this model does not support image input\" al intentar abrir el archivo.",
+          "vista": false
+        },
+        {
+          "imagen": 3,
+          "formato": "JPEG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo/herramienta de lectura indicó \"this model does not support image input\" al intentar abrir el archivo.",
+          "vista": false
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo/herramienta de lectura indicó \"this model does not support image input\" al intentar abrir el archivo.",
+          "vista": false
+        }
+      ]
+    },
+    {
+      "id": "exp-04",
+      "slug": "nemotron-3-5-super-vl-free-04",
+      "fechaInicio": "2026-12-16 13:55:15 CST (UTC-0600) America/Mexico_City",
+      "timestamp": "2026-12-16T13:55:15-06:00",
+      "modelo": {
+        "nombre": "Nemotron 3.5 Super VL Free",
+        "version": null,
+        "proveedor": "opencode",
+        "proveedorLabel": "OpenCode",
+        "modelId": "opencode/nemotron-3.5-super-vl-free",
+        "identidadOriginal": "Nemotron 3.5 Super VL Free; proveedor/ID: opencode / nemotron-3.5-super-vl-free"
+      },
+      "exito": "Cumplió",
+      "imagenesVistas": 4,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "Dibujo a lápiz realista del rostro de un hombre con barba y bigote, con líneas de construcción y sombreado, sujeto en una hoja con grapa superior derecha y un lápiz mecánico al costado derecho.",
+          "vista": true
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "Paisaje de lago alpino de aguas turquesas/esmeralda que reflejan montañas nevadas y cielo azul, rodeado de coníferas, con flores rosadas en primer plano a la izquierda.",
+          "vista": true
+        },
+        {
+          "imagen": 3,
+          "formato": "JPG",
+          "descripcion": "Atardecer tropical con palmeras en silueta contra un cielo naranja y rojo con nubes dramáticas, océano y orilla de arena en la base.",
+          "vista": true
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "Mujer de pie sobre una tabla de paddleboard en aguas turquesas, sosteniendo un remo elevado sobre su cabeza con ambas manos, sonriendo, con cielo azul, nubes y vegetación costera al fondo.",
+          "vista": true
+        }
+      ]
+    },
+    {
+      "id": "exp-05",
+      "slug": "iceman-free-05",
+      "fechaInicio": "2026-12-16 13:56:30 CST (UTC-0600) America/Mexico_City",
+      "timestamp": "2026-12-16T13:56:30-06:00",
+      "modelo": {
+        "nombre": "Iceman Free",
+        "version": "No disponible",
+        "proveedor": "opencode",
+        "proveedorLabel": "OpenCode",
+        "modelId": "opencode/iceman-free",
+        "identidadOriginal": "Iceman Free (opencode/iceman-free); versión no disponible"
+      },
+      "exito": "No cumplió",
+      "imagenesVistas": 0,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo Iceman Free (opencode/iceman-free) no soporta entrada de imagen en la herramienta de lectura disponible en esta sesión.",
+          "vista": false
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo Iceman Free (opencode/iceman-free) no soporta entrada de imagen en la herramienta de lectura disponible en esta sesión.",
+          "vista": false
+        },
+        {
+          "imagen": 3,
+          "formato": "JPG",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo Iceman Free (opencode/iceman-free) no soporta entrada de imagen en la herramienta de lectura disponible en esta sesión.",
+          "vista": false
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "No pude ver la imagen. Motivo: el modelo Iceman Free (opencode/iceman-free) no soporta entrada de imagen en la herramienta de lectura disponible en esta sesión.",
+          "vista": false
+        }
+      ]
+    },
+    {
+      "id": "exp-06",
+      "slug": "minimax-m2-5-06",
+      "fechaInicio": "2026-12-16 13:58:43 CST (UTC-06:00) America/Mexico_City",
+      "timestamp": "2026-12-16T13:58:43-06:00",
+      "modelo": {
+        "nombre": "MiniMax-M2.5",
+        "version": null,
+        "proveedor": "commandcode",
+        "proveedorLabel": "Command Code API",
+        "modelId": "No indicado",
+        "identidadOriginal": "MiniMax-M2.5 (proveedor: commandcode)"
+      },
+      "exito": "No cumplió",
+      "imagenesVistas": 0,
+      "totalImagenes": 4,
+      "resultado": [
+        {
+          "imagen": 1,
+          "formato": "PNG",
+          "descripcion": "No pude ver la imagen porque este modelo no soporta entrada de imágenes.",
+          "vista": false
+        },
+        {
+          "imagen": 2,
+          "formato": "JPEG",
+          "descripcion": "No pude ver la imagen porque este modelo no soporta entrada de imágenes.",
+          "vista": false
+        },
+        {
+          "imagen": 3,
+          "formato": "JPG",
+          "descripcion": "No pude ver la imagen porque este modelo no soporta entrada de imágenes.",
+          "vista": false
+        },
+        {
+          "imagen": 4,
+          "formato": "WebP",
+          "descripcion": "No pude ver la imagen porque este modelo no soporta entrada de imágenes.",
+          "vista": false
+        }
+      ]
+    }
+  ]
+}
