@@ -83,3 +83,17 @@
     API a OpenCode.
 - **Iteraciones:** 2 (tema inicial y ajuste completo a la paleta vintage de
   coolors.co).
+
+## 2026-12-16 — README y publicación completa
+
+- **Fecha:** 2026-12-16 15:15:54 CST (UTC-06:00), America/Mexico_City
+- **Objetivo:** Agregar un `README.md` claro para visitantes del repositorio, con el
+  enlace a GitHub Pages y la información esencial del experimento, y publicarlo.
+- **Proceso:** Se verificó que el sitio publicado responde con HTTP 200 en
+  `https://lucasbrinach.github.io/pruebas-vision-modelos/`; se redactó `README.md`
+  con enlace al sitio, tabla de resultados, protocolo, estructura de carpetas, pasos
+  para actualizar y vista previa local; se añadió su referencia en `AGENTS.md`.
+- **Errores y correcciones:** Sin errores.
+- **Decisiones de diseño:** El README funciona como portada para humanos y distingue
+  claramente `bitacora.md` (resultados) de `docs/bitacora-sesion.md` (configuración).
+- **Iteraciones:** 1.

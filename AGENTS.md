@@ -131,6 +131,8 @@ Del pedido original son recurrentes y por eso están fijadas en este `AGENTS.md`
   commit y push a `main` (GitHub Pages se reconstruye automáticamente).
 - `docs/publicar-en-github-pages.md`: pasos para volver público el repositorio y
   activar GitHub Pages.
+- `README.md`: guía de entrada al repositorio para personas: enlace al sitio
+  publicado, resumen de resultados, estructura, protocolo y cómo actualizar.
 
 > Prevalencia en este proyecto: la bitácora de experimentos es `bitacora.md`
 > (append-only). `docs/bitacora-sesion.md` queda reservada para sesiones de
